@@ -1,0 +1,83 @@
+{
+  "name": "vscode-pyprint",
+  "displayName": "PyPrint",
+  "description": "Keep runaway Python print() output from flooding the VS Code terminal, and keep every folded line recoverable.",
+  "version": "0.1.0",
+  "publisher": "yu637952-zhy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yu637952-zhy/vscode-pyprint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yu637952-zhy/vscode-pyprint/issues"
+  },
+  "homepage": "https://github.com/yu637952-zhy/vscode-pyprint#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "python",
+    "print",
+    "terminal",
+    "output",
+    "log"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "pyprint.openLatestLog",
+        "title": "PyPrint: Open Latest Log"
+      },
+      {
+        "command": "pyprint.pickLog",
+        "title": "PyPrint: Pick Log from History"
+      },
+      {
+        "command": "pyprint.openLogFolder",
+        "title": "PyPrint: Open Log Folder"
+      },
+      {
+        "command": "pyprint.installHook",
+        "title": "PyPrint: Install Hook into Active Interpreter"
+      },
+      {
+        "command": "pyprint.uninstallHook",
+        "title": "PyPrint: Uninstall Hook from Active Interpreter"
+      }
+    ],
+    "configuration": {
+      "title": "PyPrint",
+      "properties": {
+        "pyprint.logDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Directory that `sitecustomize.py` writes full logs to. Leave empty to use the system temp folder (`%TEMP%\\pyprint` on Windows). Must match the `PYPRINT_LOG_DIR` environment variable if you set one."
+        },
+        "pyprint.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the folded-line / log-size summary in the status bar."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "node test/smoke.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.0"
+  }
+}
