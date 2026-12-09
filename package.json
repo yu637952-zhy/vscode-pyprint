@@ -2,7 +2,7 @@
   "name": "vscode-pyprint",
   "displayName": "PyPrint",
   "description": "Keep runaway Python print() output from flooding the VS Code terminal, and keep every folded line recoverable.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "yu637952-zhy",
   "license": "MIT",
   "repository": {
@@ -41,6 +41,18 @@
         "title": "PyPrint: Pick Log from History"
       },
       {
+        "command": "pyprint.searchLog",
+        "title": "PyPrint: Search Log"
+      },
+      {
+        "command": "pyprint.jumpToLine",
+        "title": "PyPrint: Jump to Line in Latest Log"
+      },
+      {
+        "command": "pyprint.openSystemApp",
+        "title": "PyPrint: Open Log in System App"
+      },
+      {
         "command": "pyprint.openLogFolder",
         "title": "PyPrint: Open Log Folder"
       },
@@ -65,6 +77,21 @@
           "type": "boolean",
           "default": true,
           "description": "Show the folded-line / log-size summary in the status bar."
+        },
+        "pyprint.largeFileThresholdMB": {
+          "type": "number",
+          "default": 40,
+          "description": "Logs larger than this open as a truncated window instead of a full document. VS Code refuses to sync documents above 50 MB with extensions, so keep this below that."
+        },
+        "pyprint.excerptLines": {
+          "type": "number",
+          "default": 400,
+          "description": "How many lines the truncated window shows."
+        },
+        "pyprint.excerptLineWidth": {
+          "type": "number",
+          "default": 300,
+          "description": "Maximum characters per line inside the truncated window (0 keeps full lines)."
         }
       }
     }

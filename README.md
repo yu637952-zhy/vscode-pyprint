@@ -31,20 +31,31 @@ for words in all_words:
 
 | 命令 | 作用 |
 |---|---|
-| `PyPrint: Open Latest Log` | 打开最近一次日志，并自动跳到**第一行被折叠的位置** |
+| `PyPrint: Open Latest Log` | 打开最近一次日志；小文件直接打开并跳到**第一行被折叠的位置**，大文件打开截取窗口 |
 | `PyPrint: Pick Log from History` | QuickPick 列出脚本名 / 折叠比例 / 大小 / 时间 |
+| `PyPrint: Search Log` | 流式搜索整个日志（不整体加载），选中结果直接定位 |
+| `PyPrint: Jump to Line in Latest Log` | 按行号打开窗口，用来翻看被折叠的大段内容 |
+| `PyPrint: Open Log in System App` | 用系统默认程序打开（记事本 / Notepad++ 等） |
 | `PyPrint: Open Log Folder` | 打开日志目录 |
 | `PyPrint: Install Hook into Active Interpreter` | 把 hook 写入当前 Python 解释器的 `site-packages` |
 | `PyPrint: Uninstall Hook from Active Interpreter` | 卸载（只删自己写的文件） |
 
 状态栏常驻显示最近一次运行的 `folded/total`，点一下就能看全文。
 
+### 日志太大打不开怎么办
+
+VS Code 拒绝把 50 MB 以上的文件同步给扩展（报 *"Files above 50MB cannot be synchronized with extensions"*），所以超过 `pyprint.largeFileThresholdMB`（默认 40 MB）的日志不再整份打开，而是：
+
+1. 打开一个**只读虚拟文档**，显示被折叠位置前后 `pyprint.excerptLines` 行（默认 400 行，每行默认截到 300 字符，保留 `[000123]` 序号）；
+2. 弹窗提供三个入口：`Search Full Log`、`Open in System App`、`Open Log Folder`；
+3. 想继续往后翻用 `Jump to Line`，想找具体内容用 `Search Log`（64 MB 日志实测：截取 10 ms，搜索 1 ms）。
+
 ## 安装
 
 ### 从 `.vsix`
 
 ```powershell
-code --install-extension vscode-pyprint-0.1.0.vsix
+code --install-extension vscode-pyprint-0.2.0.vsix
 ```
 
 ### 从源码
@@ -54,7 +65,7 @@ npm install
 npm run compile
 npm test          # 无需 Extension Host 的冒烟测试
 npx @vscode/vsce package
-code --install-extension vscode-pyprint-0.1.0.vsix
+code --install-extension vscode-pyprint-0.2.0.vsix
 ```
 
 ## 配置
@@ -63,6 +74,9 @@ code --install-extension vscode-pyprint-0.1.0.vsix
 |---|---|---|
 | `pyprint.logDir` | 空（用 `%TEMP%\pyprint`） | 日志目录，需与 `PYPRINT_LOG_DIR` 保持一致 |
 | `pyprint.statusBar.enabled` | `true` | 是否显示状态栏摘要 |
+| `pyprint.largeFileThresholdMB` | `40` | 超过这个大小改用截取窗口（VS Code 上限是 50 MB） |
+| `pyprint.excerptLines` | `400` | 截取窗口显示多少行 |
+| `pyprint.excerptLineWidth` | `300` | 窗口内每行最多多少字符（0 = 不截断） |
 
 ## 环境变量（由 hook 读取）
 
