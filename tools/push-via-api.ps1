@@ -121,9 +121,12 @@ $author = Convert-Identity (($headers | Where-Object { $_ -like 'author *' }) | 
 $committer = Convert-Identity (($headers | Where-Object { $_ -like 'committer *' }) | Select-Object -First 1)
 
 $existing = Invoke-Api -Method GET -Path "/repos/$Repo/git/ref/heads/$Branch"
-$parents = @((git -C $root rev-list --parents -n 1 $head).Trim() -split '\s+' | Select-Object -Skip 1)
-if ($parents.Count) {
-    Write-Host "local HEAD has parent(s): $($parents -join ', ')"
+$parents = @()
+if ($existing -and $existing.object -and $existing.object.sha) {
+    # The local history is unrelated to the one built through this API, so the
+    # new commit is appended to whatever the remote branch currently points at.
+    $parents = @($existing.object.sha)
+    Write-Host "remote branch is at $($existing.object.sha); using it as the parent"
 }
 
 $commitBody = @{
